@@ -39,6 +39,8 @@ build/arch/$(arch)/%.o: src/arch/$(arch)/%.asm
 	@mkdir -p $(shell dirname $@)
 	@nasm -felf64 $< -o $@
 	
+# compile rust files
 build/arch/$(arch)/%.rs.o: src/arch/$(arch)/%.rs
 	@mkdir -p $(shell dirname $@)
+# 	tell rustc to emit object file and not call linker
 	@rustc -v --emit obj -o $@ $<

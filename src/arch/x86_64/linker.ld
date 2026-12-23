@@ -1,6 +1,7 @@
 ENTRY(start)
 
 PHDRS {
+  /* Correctly set the types and permissions */
   boot PT_LOAD FLAGS(7); /* PF_R | PF_W | PF_X */
   rodata PT_LOAD FLAGS(4); /* PF_R */
 }
